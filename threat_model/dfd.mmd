@@ -1,0 +1,32 @@
+%% DFD для OWASP NodeGoat (варіант 18: конфігурація безпеки)
+flowchart LR
+    user([Користувач]):::ext
+    admin([Адміністратор]):::ext
+    ext_stock([Зовнішній сервіс котирувань]):::ext
+
+    subgraph TB1["Межа довіри 1: вебсервер Express та маршрути"]
+        proxy[HTTP/HTTPS сервер Express]
+        auth[Менеджер сесій і доступу]
+        views[Шаблонізатор Swig і статика]
+        routes[Контролери бізнес-логіки]
+    end
+
+    subgraph TB2["Межа довіри 2: сховища та конфігурація"]
+        db[(MongoDB: users, allocations, contributions, memos)]
+        cfg[(Файли конфігурації та сертифікати)]
+        logs[(Журнал stdout / stderr)]
+    end
+
+    user -->|1. Запити входу, профілю, внесків| proxy
+    admin -->|2. Керування пільгами /benefits| proxy
+    proxy -->|3. Перевірка cookie / CSRF / розміру| auth
+    auth -->|4. Авторизовані виклики| routes
+    routes -->|5. Читання/запис даних| db
+    db -->|6. Документи БД| routes
+    routes -->|7. Рендеринг HTML| views
+    views -->|8. Відповідь клієнту| proxy
+    proxy -->|9. Події та помилки| logs
+    cfg -.->|10. Секрети, ключі, ENV| proxy
+    routes -->|11. Запит /research| ext_stock
+
+    classDef ext fill:#eef3f8,stroke:#334,stroke-width:1.5px;
