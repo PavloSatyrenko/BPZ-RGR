@@ -1,0 +1,102 @@
+{
+  "V-01": {
+    "title": "Відсутність HTTP-заголовків безпеки та розкриття стеку (X-Powered-By)",
+    "cwe": "CWE-693 / CWE-200 / CWE-1021",
+    "request": "GET http://web:4000/",
+    "status_code": 302,
+    "headers": {
+      "X-Powered-By": "Express",
+      "X-Frame-Options": null,
+      "X-Content-Type-Options": null,
+      "Content-Security-Policy": null,
+      "Strict-Transport-Security": null,
+      "Cache-Control": null,
+      "Referrer-Policy": null
+    },
+    "all_response_headers": {
+      "X-Powered-By": "Express",
+      "Location": "/login",
+      "Vary": "Accept",
+      "Content-Type": "text/plain; charset=utf-8",
+      "Content-Length": "28",
+      "set-cookie": "connect.sid=s%3AZ6I3eAVNsfaHREN84zEfdrc3R8PDxZjj.HmA8LqQfnJgSQh9t%2FmQAUCwn9C8x8araKawvGIo8Rlg; Path=/; HttpOnly",
+      "Date": "Fri, 04 Dec 2026 22:16:57 GMT",
+      "Connection": "keep-alive",
+      "Keep-Alive": "timeout=5"
+    },
+    "confirmed": true
+  },
+  "V-02": {
+    "title": "Небезпечна конфігурація сесійних cookie та фіксація сесії",
+    "cwe": "CWE-614 / CWE-1004 / CWE-384 / CWE-613",
+    "set_cookie_before_login": "connect.sid=s%3A0uD7lVLQ0if7Z_kAHJV3giVCo4E1usHY.jXCJ8z%2F0SGVyPjgOsnLYwdOqIc8AYBtZmUToLd%2FRHN0; Path=/; HttpOnly",
+    "sid_before_login": "s%3A0uD7lVLQ0if7Z_kAHJV3giVCo4E1usHY.jXCJ8z%2F0SGVyPjgOsnLYwdOqIc8AYBtZmUToLd%2FRHN0",
+    "login_post_status": 302,
+    "login_post_location": "/dashboard",
+    "set_cookie_after_login": "",
+    "sid_after_login": "s%3A0uD7lVLQ0if7Z_kAHJV3giVCo4E1usHY.jXCJ8z%2F0SGVyPjgOsnLYwdOqIc8AYBtZmUToLd%2FRHN0",
+    "sid_unchanged_after_login": true,
+    "http_only_present": true,
+    "samesite_present": false,
+    "max_age_present": false,
+    "dashboard_status": 200,
+    "confirmed": true
+  },
+  "V-03": {
+    "title": "Розкриття деталей помилок БД та стеку у відповіді HTTP 500",
+    "cwe": "CWE-209 / CWE-755 / CWE-532",
+    "request": "GET http://web:4000/allocations/2?threshold='",
+    "status_code": 500,
+    "body_excerpt": "<!doctype HTML>\n<html>\n\n<head>\n    <title>Internal Error</title>\n</head>\n\n<body>\n\n    Oops..\n    <br>MongoError: SyntaxError: '' literal not terminated before end of script\n</body>\n\n</html>",
+    "confirmed": true
+  },
+  "V-04": {
+    "title": "Жорстко задані секрети за замовчуванням, незашифрований HTTP та прострочений сертифікат",
+    "cwe": "CWE-798 / CWE-321 / CWE-319 / CWE-298",
+    "cookie_hmac_verified_with_default_secret": true,
+    "livereload_script_in_response": true,
+    "cert_key_bits": 1024,
+    "cert_sig_algo": "sha1",
+    "cert_valid_from": "2015-04-25",
+    "cert_valid_to": "2016-04-24",
+    "confirmed": true
+  },
+  "V-05": {
+    "title": "Відключений CSRF-захист, завищений ліміт тіла запиту та відсутність rate-limit",
+    "cwe": "CWE-352 / CWE-770 / CWE-307",
+    "csrf_cross_origin_status": 200,
+    "csrf_updated_successfully": true,
+    "payload_50kb_json_status": 200,
+    "login_10_failures_statuses": [
+      200,
+      200,
+      200,
+      200,
+      200,
+      200,
+      200,
+      200,
+      200,
+      200
+    ],
+    "confirmed": true
+  },
+  "V-06": {
+    "title": "Відключена перевірка ролі адміністратора на маршруті /benefits та вразлива конфігурація Docker",
+    "cwe": "CWE-862 / CWE-250 / CWE-1188",
+    "logged_in_as": "user1 (non-admin)",
+    "get_benefits_status": 200,
+    "get_benefits_contains_other_users": true,
+    "post_benefits_status": 200,
+    "post_benefits_updated": true,
+    "confirmed": true
+  },
+  "V-07": {
+    "title": "Відключене автоекранування шаблонізатора Swig (autoescape: false) та небезпечний eval()",
+    "cwe": "CWE-79 / CWE-95",
+    "eval_2_plus_3_status": 200,
+    "eval_result_rendered_5_pct": true,
+    "swig_autoescape_disabled_raw_html_reflected": true,
+    "confirmed": true
+  }
+}

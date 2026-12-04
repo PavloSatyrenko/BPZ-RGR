@@ -1,0 +1,438 @@
+{
+  "secrets": [
+    {
+      "rule_id": "SEC-003",
+      "severity": "HIGH",
+      "cwe": "CWE-321",
+      "file": "app/views/tutorial/a6.html",
+      "line": 83,
+      "title": "Hardcoded Symmetric Encryption Key",
+      "snippet": "cryptoKey: \"a_secure_key_for_crypto_here\","
+    },
+    {
+      "rule_id": "SEC-005",
+      "severity": "HIGH",
+      "cwe": "CWE-259",
+      "file": "artifacts/db-reset.js",
+      "line": 18,
+      "title": "Hardcoded Default Account Password",
+      "snippet": "\"password\": \"Admin_123\","
+    },
+    {
+      "rule_id": "SEC-005",
+      "severity": "HIGH",
+      "cwe": "CWE-259",
+      "file": "artifacts/db-reset.js",
+      "line": 19,
+      "title": "Hardcoded Default Account Password",
+      "snippet": "//\"password\" : \"$2a$10$8Zo/1e8KM8QzqOKqbDlYlONBOzukWXrM.IiyzqHRYDXqwB3gzDsba\", // Admin_123"
+    },
+    {
+      "rule_id": "SEC-005",
+      "severity": "HIGH",
+      "cwe": "CWE-259",
+      "file": "artifacts/db-reset.js",
+      "line": 27,
+      "title": "Hardcoded Default Account Password",
+      "snippet": "\"password\": \"User1_123\""
+    },
+    {
+      "rule_id": "SEC-005",
+      "severity": "HIGH",
+      "cwe": "CWE-259",
+      "file": "artifacts/db-reset.js",
+      "line": 28,
+      "title": "Hardcoded Default Account Password",
+      "snippet": "// \"password\" : \"$2a$10$RNFhiNmt2TTpVO9cqZElb.LQM9e1mzDoggEHufLjAnAKImc6FNE86\",// User1_123"
+    },
+    {
+      "rule_id": "SEC-005",
+      "severity": "HIGH",
+      "cwe": "CWE-259",
+      "file": "artifacts/db-reset.js",
+      "line": 35,
+      "title": "Hardcoded Default Account Password",
+      "snippet": "\"password\": \"User2_123\""
+    },
+    {
+      "rule_id": "SEC-005",
+      "severity": "HIGH",
+      "cwe": "CWE-259",
+      "file": "artifacts/db-reset.js",
+      "line": 36,
+      "title": "Hardcoded Default Account Password",
+      "snippet": "//\"password\" : \"$2a$10$Tlx2cNv15M0Aia7wyItjsepeA8Y6PyBYaNdQqvpxkIUlcONf1ZHyq\", // User2_123"
+    },
+    {
+      "rule_id": "CERT-001",
+      "severity": "HIGH",
+      "cwe": "CWE-298 / CWE-326",
+      "file": "artifacts/cert/server.crt",
+      "line": 1,
+      "title": "Weak/Expired X.509 Certificate (RSA-1024, sig=sha1, validTo=2016-04-24)",
+      "snippet": "Subject=O=Internet Widgits Pty Ltd,ST=Some-State,C=AU, Valid=2015-04-25..2016-04-24"
+    },
+    {
+      "rule_id": "SEC-001",
+      "severity": "HIGH",
+      "cwe": "CWE-321",
+      "file": "artifacts/cert/server.key",
+      "line": 1,
+      "title": "Hardcoded Private Key (PEM)",
+      "snippet": "-----BEGIN RSA PRIVATE KEY-----"
+    },
+    {
+      "rule_id": "SEC-002",
+      "severity": "HIGH",
+      "cwe": "CWE-798",
+      "file": "config/env/all.js",
+      "line": 8,
+      "title": "Hardcoded Session/Cookie Secret",
+      "snippet": "cookieSecret: \"session_cookie_secret_key_here\","
+    },
+    {
+      "rule_id": "SEC-003",
+      "severity": "HIGH",
+      "cwe": "CWE-321",
+      "file": "config/env/all.js",
+      "line": 9,
+      "title": "Hardcoded Symmetric Encryption Key",
+      "snippet": "cryptoKey: \"a_secure_key_for_crypto_here\","
+    },
+    {
+      "rule_id": "SEC-004",
+      "severity": "MEDIUM",
+      "cwe": "CWE-798",
+      "file": "config/env/development.js",
+      "line": 6,
+      "title": "Hardcoded Tool API Key",
+      "snippet": "zapApiKey: \"v9dn0balpqas1pcc281tn5ood1\","
+    },
+    {
+      "rule_id": "SEC-004",
+      "severity": "MEDIUM",
+      "cwe": "CWE-798",
+      "file": "config/env/test.js",
+      "line": 6,
+      "title": "Hardcoded Tool API Key",
+      "snippet": "zapApiKey: \"v9dn0balpqas1pcc281tn5ood1\","
+    }
+  ],
+  "config_sast": [
+    {
+      "rule_id": "CFG-013",
+      "severity": "MEDIUM",
+      "cwe": "CWE-1188",
+      "file": "docker-compose.yml",
+      "line": 7,
+      "title": "Empty NODE_ENV in docker-compose.yml",
+      "snippet": "NODE_ENV:"
+    },
+    {
+      "rule_id": "CFG-014",
+      "severity": "MEDIUM",
+      "cwe": "CWE-250",
+      "file": "Dockerfile",
+      "line": 1,
+      "title": "EOL Node base image or commented chmod hardening in Dockerfile",
+      "snippet": "FROM node:12-alpine"
+    },
+    {
+      "rule_id": "CFG-014",
+      "severity": "MEDIUM",
+      "cwe": "CWE-250",
+      "file": "Dockerfile",
+      "line": 7,
+      "title": "EOL Node base image or commented chmod hardening in Dockerfile",
+      "snippet": "FROM node:12-alpine"
+    },
+    {
+      "rule_id": "CFG-014",
+      "severity": "MEDIUM",
+      "cwe": "CWE-250",
+      "file": "Dockerfile",
+      "line": 15,
+      "title": "EOL Node base image or commented chmod hardening in Dockerfile",
+      "snippet": "#RUN chown -R $USER:$USER /home/$USER && chmod -R g-s,o-rx /home/$USER && chmod -R o-wrx $WORKDIR"
+    },
+    {
+      "rule_id": "CFG-001",
+      "severity": "HIGH",
+      "cwe": "CWE-693",
+      "file": "server.js",
+      "line": 10,
+      "title": "Helmet / X-Powered-By protection commented out",
+      "snippet": "// const helmet = require(\"helmet\");"
+    },
+    {
+      "rule_id": "CFG-002",
+      "severity": "HIGH",
+      "cwe": "CWE-614",
+      "file": "server.js",
+      "line": 98,
+      "title": "Session cookie security attributes commented out",
+      "snippet": "// secure: true"
+    },
+    {
+      "rule_id": "CFG-003",
+      "severity": "HIGH",
+      "cwe": "CWE-352",
+      "file": "server.js",
+      "line": 7,
+      "title": "CSRF middleware protection commented out",
+      "snippet": "// const csrf = require('csurf');"
+    },
+    {
+      "rule_id": "CFG-004",
+      "severity": "MEDIUM",
+      "cwe": "CWE-79",
+      "file": "server.js",
+      "line": 137,
+      "title": "Swig template autoescape explicitly disabled",
+      "snippet": "autoescape: false"
+    },
+    {
+      "rule_id": "CFG-006",
+      "severity": "HIGH",
+      "cwe": "CWE-319",
+      "file": "server.js",
+      "line": 145,
+      "title": "Plain HTTP server started instead of HTTPS",
+      "snippet": "http.createServer(app).listen(port, () => {"
+    },
+    {
+      "rule_id": "CFG-007",
+      "severity": "MEDIUM",
+      "cwe": "CWE-770",
+      "file": "server.js",
+      "line": 71,
+      "title": "bodyParser configured without payload size limit",
+      "snippet": "app.use(bodyParser.json());"
+    },
+    {
+      "rule_id": "CFG-007",
+      "severity": "MEDIUM",
+      "cwe": "CWE-770",
+      "file": "server.js",
+      "line": 72,
+      "title": "bodyParser configured without payload size limit",
+      "snippet": "app.use(bodyParser.urlencoded({"
+    },
+    {
+      "rule_id": "CFG-009",
+      "severity": "HIGH",
+      "cwe": "CWE-943",
+      "file": "app/data/allocations-dao.js",
+      "line": 73,
+      "title": "MongoDB $where operator with template string",
+      "snippet": "return {$where: `this.userId == ${parsedUserId} && this.stocks > ${parsedThreshold}`};"
+    },
+    {
+      "rule_id": "CFG-009",
+      "severity": "HIGH",
+      "cwe": "CWE-943",
+      "file": "app/data/allocations-dao.js",
+      "line": 78,
+      "title": "MongoDB $where operator with template string",
+      "snippet": "$where: `this.userId == ${parsedUserId} && this.stocks > '${threshold}'`"
+    },
+    {
+      "rule_id": "CFG-011",
+      "severity": "HIGH",
+      "cwe": "CWE-256",
+      "file": "app/data/user-dao.js",
+      "line": 61,
+      "title": "Plaintext password comparison (===)",
+      "snippet": "return fromDB === fromUser;"
+    },
+    {
+      "rule_id": "CFG-008",
+      "severity": "HIGH",
+      "cwe": "CWE-95",
+      "file": "app/routes/contributions.js",
+      "line": 31,
+      "title": "Dynamic code evaluation via eval()",
+      "snippet": "// Insecure use of eval() to parse inputs"
+    },
+    {
+      "rule_id": "CFG-008",
+      "severity": "HIGH",
+      "cwe": "CWE-95",
+      "file": "app/routes/contributions.js",
+      "line": 32,
+      "title": "Dynamic code evaluation via eval()",
+      "snippet": "const preTax = eval(req.body.preTax);"
+    },
+    {
+      "rule_id": "CFG-008",
+      "severity": "HIGH",
+      "cwe": "CWE-95",
+      "file": "app/routes/contributions.js",
+      "line": 33,
+      "title": "Dynamic code evaluation via eval()",
+      "snippet": "const afterTax = eval(req.body.afterTax);"
+    },
+    {
+      "rule_id": "CFG-008",
+      "severity": "HIGH",
+      "cwe": "CWE-95",
+      "file": "app/routes/contributions.js",
+      "line": 34,
+      "title": "Dynamic code evaluation via eval()",
+      "snippet": "const roth = eval(req.body.roth);"
+    },
+    {
+      "rule_id": "CFG-005",
+      "severity": "HIGH",
+      "cwe": "CWE-209",
+      "file": "app/routes/error.js",
+      "line": 10,
+      "title": "Detailed error object passed directly to error view",
+      "snippet": "res.render(\"error-template\", {"
+    },
+    {
+      "rule_id": "CFG-010",
+      "severity": "HIGH",
+      "cwe": "CWE-862",
+      "file": "app/routes/index.js",
+      "line": 55,
+      "title": "Admin middleware commented out on /benefits route",
+      "snippet": "app.get(\"/benefits\", isLoggedIn, benefitsHandler.displayBenefits);"
+    },
+    {
+      "rule_id": "CFG-010",
+      "severity": "HIGH",
+      "cwe": "CWE-862",
+      "file": "app/routes/index.js",
+      "line": 56,
+      "title": "Admin middleware commented out on /benefits route",
+      "snippet": "app.post(\"/benefits\", isLoggedIn, benefitsHandler.updateBenefits);"
+    },
+    {
+      "rule_id": "CFG-008",
+      "severity": "HIGH",
+      "cwe": "CWE-95",
+      "file": "app/views/tutorial/a1.html",
+      "line": 56,
+      "title": "Dynamic code evaluation via eval()",
+      "snippet": "<code>eval()</code>,"
+    },
+    {
+      "rule_id": "CFG-008",
+      "severity": "HIGH",
+      "cwe": "CWE-95",
+      "file": "app/views/tutorial/a1.html",
+      "line": 70,
+      "title": "Dynamic code evaluation via eval()",
+      "snippet": "<code>eval()</code>function to parse the incoming data without any type of input validation are vulnerable to this attac"
+    },
+    {
+      "rule_id": "CFG-008",
+      "severity": "HIGH",
+      "cwe": "CWE-95",
+      "file": "app/views/tutorial/a1.html",
+      "line": 73,
+      "title": "Dynamic code evaluation via eval()",
+      "snippet": "<code>eval()</code>."
+    },
+    {
+      "rule_id": "CFG-008",
+      "severity": "HIGH",
+      "cwe": "CWE-95",
+      "file": "app/views/tutorial/a1.html",
+      "line": 82,
+      "title": "Dynamic code evaluation via eval()",
+      "snippet": "<code>eval()</code>function:"
+    },
+    {
+      "rule_id": "CFG-008",
+      "severity": "HIGH",
+      "cwe": "CWE-95",
+      "file": "app/views/tutorial/a1.html",
+      "line": 129,
+      "title": "Dynamic code evaluation via eval()",
+      "snippet": "<code>eval()</code>function to parse user inputs. Avoid using other commands with similar effect, such as"
+    },
+    {
+      "rule_id": "CFG-008",
+      "severity": "HIGH",
+      "cwe": "CWE-95",
+      "file": "app/views/tutorial/a1.html",
+      "line": 136,
+      "title": "Dynamic code evaluation via eval()",
+      "snippet": "<code>eval()</code>, use a safer alternative such as"
+    },
+    {
+      "rule_id": "CFG-008",
+      "severity": "HIGH",
+      "cwe": "CWE-95",
+      "file": "app/views/tutorial/a1.html",
+      "line": 154,
+      "title": "Dynamic code evaluation via eval()",
+      "snippet": "<code>eval()</code>to convert user supplied contribution amounts to integer."
+    },
+    {
+      "rule_id": "CFG-008",
+      "severity": "HIGH",
+      "cwe": "CWE-95",
+      "file": "app/views/tutorial/a1.html",
+      "line": 156,
+      "title": "Dynamic code evaluation via eval()",
+      "snippet": "// Insecure use of eval() to parse inputs"
+    },
+    {
+      "rule_id": "CFG-008",
+      "severity": "HIGH",
+      "cwe": "CWE-95",
+      "file": "app/views/tutorial/a1.html",
+      "line": 157,
+      "title": "Dynamic code evaluation via eval()",
+      "snippet": "var preTax = eval(req.body.preTax);"
+    },
+    {
+      "rule_id": "CFG-008",
+      "severity": "HIGH",
+      "cwe": "CWE-95",
+      "file": "app/views/tutorial/a1.html",
+      "line": 158,
+      "title": "Dynamic code evaluation via eval()",
+      "snippet": "var afterTax = eval(req.body.afterTax);"
+    },
+    {
+      "rule_id": "CFG-008",
+      "severity": "HIGH",
+      "cwe": "CWE-95",
+      "file": "app/views/tutorial/a1.html",
+      "line": 159,
+      "title": "Dynamic code evaluation via eval()",
+      "snippet": "var roth = eval(req.body.roth);"
+    },
+    {
+      "rule_id": "CFG-010",
+      "severity": "HIGH",
+      "cwe": "CWE-862",
+      "file": "app/views/tutorial/a7.html",
+      "line": 53,
+      "title": "Admin middleware commented out on /benefits route",
+      "snippet": "app.get(\"/benefits\", isLoggedIn, benefitsHandler.displayBenefits);"
+    },
+    {
+      "rule_id": "CFG-010",
+      "severity": "HIGH",
+      "cwe": "CWE-862",
+      "file": "app/views/tutorial/a7.html",
+      "line": 54,
+      "title": "Admin middleware commented out on /benefits route",
+      "snippet": "app.post(\"/benefits\", isLoggedIn, benefitsHandler.updateBenefits);"
+    },
+    {
+      "rule_id": "CFG-012",
+      "severity": "MEDIUM",
+      "cwe": "CWE-200",
+      "file": "config/config.js",
+      "line": 13,
+      "title": "Full config object (with secrets) dumped to stdout",
+      "snippet": "console.log(util.inspect(config, false, null));"
+    }
+  ]
+}
