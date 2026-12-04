@@ -1,0 +1,64 @@
+{
+  "V-01": {
+    "status_code": 200,
+    "headers": {
+      "X-Powered-By": null,
+      "X-Frame-Options": "DENY",
+      "X-Content-Type-Options": "nosniff",
+      "Content-Security-Policy": "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; frame-ancestors 'none'; base-uri 'self'; form-action 'self'",
+      "Strict-Transport-Security": "max-age=31536000; includeSubDomains",
+      "Cache-Control": "no-store, no-cache, must-revalidate, private",
+      "Referrer-Policy": "no-referrer"
+    },
+    "fixed": true
+  },
+  "V-02": {
+    "set_cookie_before_login": "sessionId=s%3AouqKKoV-l9LSY9VwDcN6xZsAKgO9X70N.1kI5i9xrleTnMWs0e4E7KYkbrdjDJfAiUlEA9ytgRew; Path=/; Expires=Fri, 04 Dec 2026 23:18:04 GMT; HttpOnly; Secure; SameSite=Lax",
+    "set_cookie_after_login": "sessionId=s%3AlCYvn-ufgWky4geI3ct-xmDus6ybCeZp.972eJSj4ss8pjMTg6RX3XQK2oEZLJLm4%2BWQWgfVmyL0; Path=/; Expires=Fri, 04 Dec 2026 23:18:04 GMT; HttpOnly; Secure; SameSite=Lax",
+    "sid_before_login": "s%3AouqKKoV-l9LSY9VwDcN6xZsAKgO9X70N.1kI5i9xrleTnMWs0e4E7KYkbrdjDJfAiUlEA9ytgRew",
+    "sid_after_login": "s%3AlCYvn-ufgWky4geI3ct-xmDus6ybCeZp.972eJSj4ss8pjMTg6RX3XQK2oEZLJLm4%2BWQWgfVmyL0",
+    "sid_regenerated": true,
+    "fixed": true
+  },
+  "V-03": {
+    "status_code": 400,
+    "body_excerpt": "<!doctype HTML>\n<html>\n\n<head>\n    <title>Internal Error</title>\n</head>\n\n<body>\n\n    Oops..\n    <br>An internal error occurred. Please contact the administrator.\n</body>\n\n</html>",
+    "fixed": true
+  },
+  "V-04": {
+    "old_default_secret_matches": false,
+    "livereload_in_response": false,
+    "cert_key_bits": 2048,
+    "cert_sig_algo": "sha256",
+    "cert_valid_to": "2027-12-04",
+    "fixed": true
+  },
+  "V-05": {
+    "csrf_missing_status": 403,
+    "payload_50kb_status": 413,
+    "login_12_attempts_statuses": [
+      200,
+      200,
+      200,
+      200,
+      200,
+      200,
+      200,
+      200,
+      200,
+      429,
+      429,
+      429
+    ],
+    "fixed": true
+  },
+  "V-06": {
+    "user1_get_benefits_status": 403,
+    "fixed": true
+  },
+  "V-07": {
+    "eval_2_plus_3_status": 200,
+    "eval_rejected": true,
+    "fixed": true
+  }
+}

@@ -1,0 +1,168 @@
+{
+  "secrets": [
+    {
+      "rule_id": "SEC-003",
+      "severity": "HIGH",
+      "cwe": "CWE-321",
+      "file": "app/views/tutorial/a6.html",
+      "line": 83,
+      "title": "Hardcoded Symmetric Encryption Key",
+      "snippet": "cryptoKey: \"a_secure_key_for_crypto_here\","
+    }
+  ],
+  "config_sast": [
+    {
+      "rule_id": "CFG-006",
+      "severity": "HIGH",
+      "cwe": "CWE-319",
+      "file": "server.js",
+      "line": 144,
+      "title": "Plain HTTP server started instead of HTTPS",
+      "snippet": "http.createServer(app).listen(port, hostName, () => {"
+    },
+    {
+      "rule_id": "CFG-007",
+      "severity": "MEDIUM",
+      "cwe": "CWE-770",
+      "file": "server.js",
+      "line": 86,
+      "title": "bodyParser configured without payload size limit",
+      "snippet": "app.use(bodyParser.json({ limit: \"16kb\" }));"
+    },
+    {
+      "rule_id": "CFG-007",
+      "severity": "MEDIUM",
+      "cwe": "CWE-770",
+      "file": "server.js",
+      "line": 87,
+      "title": "bodyParser configured without payload size limit",
+      "snippet": "app.use(bodyParser.urlencoded({ extended: false, limit: \"16kb\" }));"
+    },
+    {
+      "rule_id": "CFG-008",
+      "severity": "HIGH",
+      "cwe": "CWE-95",
+      "file": "app/routes/contributions.js",
+      "line": 38,
+      "title": "Dynamic code evaluation via eval()",
+      "snippet": "// Strict numeric parsing instead of eval() (CWE-95)"
+    },
+    {
+      "rule_id": "CFG-008",
+      "severity": "HIGH",
+      "cwe": "CWE-95",
+      "file": "app/views/tutorial/a1.html",
+      "line": 56,
+      "title": "Dynamic code evaluation via eval()",
+      "snippet": "<code>eval()</code>,"
+    },
+    {
+      "rule_id": "CFG-008",
+      "severity": "HIGH",
+      "cwe": "CWE-95",
+      "file": "app/views/tutorial/a1.html",
+      "line": 70,
+      "title": "Dynamic code evaluation via eval()",
+      "snippet": "<code>eval()</code>function to parse the incoming data without any type of input validation are vulnerable to this attac"
+    },
+    {
+      "rule_id": "CFG-008",
+      "severity": "HIGH",
+      "cwe": "CWE-95",
+      "file": "app/views/tutorial/a1.html",
+      "line": 73,
+      "title": "Dynamic code evaluation via eval()",
+      "snippet": "<code>eval()</code>."
+    },
+    {
+      "rule_id": "CFG-008",
+      "severity": "HIGH",
+      "cwe": "CWE-95",
+      "file": "app/views/tutorial/a1.html",
+      "line": 82,
+      "title": "Dynamic code evaluation via eval()",
+      "snippet": "<code>eval()</code>function:"
+    },
+    {
+      "rule_id": "CFG-008",
+      "severity": "HIGH",
+      "cwe": "CWE-95",
+      "file": "app/views/tutorial/a1.html",
+      "line": 129,
+      "title": "Dynamic code evaluation via eval()",
+      "snippet": "<code>eval()</code>function to parse user inputs. Avoid using other commands with similar effect, such as"
+    },
+    {
+      "rule_id": "CFG-008",
+      "severity": "HIGH",
+      "cwe": "CWE-95",
+      "file": "app/views/tutorial/a1.html",
+      "line": 136,
+      "title": "Dynamic code evaluation via eval()",
+      "snippet": "<code>eval()</code>, use a safer alternative such as"
+    },
+    {
+      "rule_id": "CFG-008",
+      "severity": "HIGH",
+      "cwe": "CWE-95",
+      "file": "app/views/tutorial/a1.html",
+      "line": 154,
+      "title": "Dynamic code evaluation via eval()",
+      "snippet": "<code>eval()</code>to convert user supplied contribution amounts to integer."
+    },
+    {
+      "rule_id": "CFG-008",
+      "severity": "HIGH",
+      "cwe": "CWE-95",
+      "file": "app/views/tutorial/a1.html",
+      "line": 156,
+      "title": "Dynamic code evaluation via eval()",
+      "snippet": "// Insecure use of eval() to parse inputs"
+    },
+    {
+      "rule_id": "CFG-008",
+      "severity": "HIGH",
+      "cwe": "CWE-95",
+      "file": "app/views/tutorial/a1.html",
+      "line": 157,
+      "title": "Dynamic code evaluation via eval()",
+      "snippet": "var preTax = eval(req.body.preTax);"
+    },
+    {
+      "rule_id": "CFG-008",
+      "severity": "HIGH",
+      "cwe": "CWE-95",
+      "file": "app/views/tutorial/a1.html",
+      "line": 158,
+      "title": "Dynamic code evaluation via eval()",
+      "snippet": "var afterTax = eval(req.body.afterTax);"
+    },
+    {
+      "rule_id": "CFG-008",
+      "severity": "HIGH",
+      "cwe": "CWE-95",
+      "file": "app/views/tutorial/a1.html",
+      "line": 159,
+      "title": "Dynamic code evaluation via eval()",
+      "snippet": "var roth = eval(req.body.roth);"
+    },
+    {
+      "rule_id": "CFG-010",
+      "severity": "HIGH",
+      "cwe": "CWE-862",
+      "file": "app/views/tutorial/a7.html",
+      "line": 53,
+      "title": "Admin middleware commented out on /benefits route",
+      "snippet": "app.get(\"/benefits\", isLoggedIn, benefitsHandler.displayBenefits);"
+    },
+    {
+      "rule_id": "CFG-010",
+      "severity": "HIGH",
+      "cwe": "CWE-862",
+      "file": "app/views/tutorial/a7.html",
+      "line": 54,
+      "title": "Admin middleware commented out on /benefits route",
+      "snippet": "app.post(\"/benefits\", isLoggedIn, benefitsHandler.updateBenefits);"
+    }
+  ]
+}
